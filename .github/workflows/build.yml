@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-33"
       - run: rustup target add aarch64-linux-android
       - run: cargo install cargo-apk --locked
       - run: cargo apk build --lib
@@ -12,4 +13,3 @@ jobs:
         with:
           name: rustfiles-apk
           path: target/debug/apk/rustfiles.apk
-          
