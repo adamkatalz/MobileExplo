@@ -1,0 +1,15 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add aarch64-linux-android
+      - run: cargo install cargo-apk --locked
+      - run: cargo apk build --lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustfiles-apk
+          path: target/debug/apk/rustfiles.apk
+          
